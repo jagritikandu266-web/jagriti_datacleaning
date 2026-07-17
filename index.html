@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Data Cleaning and Preparation</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+
+body{
+
+    background:#f1f5f9;
+    padding:40px;
+
+}
+
+
+
+.container{
+
+    max-width:1200px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+
+}
+
+
+
+h1{
+
+    text-align:center;
+    color:#16a34a;
+    font-size:42px;
+    margin-bottom:15px;
+
+}
+
+
+.subtitle{
+
+    text-align:center;
+    color:#555;
+    margin-bottom:35px;
+
+}
+
+
+
+/* Header */
+
+.header{
+
+    background:#16a34a;
+    color:white;
+    padding:30px;
+    border-radius:12px;
+    margin-bottom:30px;
+
+}
+
+
+.header h2{
+
+    margin-bottom:10px;
+
+}
+
+
+
+
+
+.card{
+
+    background:#f8fafc;
+    padding:25px;
+    margin-bottom:25px;
+    border-radius:12px;
+    border-left:6px solid #16a34a;
+
+}
+
+
+
+.card h2{
+
+    color:#16a34a;
+    margin-bottom:15px;
+
+}
+
+
+
+.code{
+
+    background:#1e293b;
+    color:white;
+    padding:20px;
+    border-radius:10px;
+    overflow:auto;
+    line-height:1.6;
+
+}
+
+
+
+.step{
+
+    background:#dcfce7;
+    padding:15px;
+    margin:10px 0;
+    border-radius:8px;
+
+}
+
+
+
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+
+th{
+
+    background:#16a34a;
+    color:white;
+    padding:12px;
+
+}
+
+
+
+td{
+
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+
+}
+
+
+
+li{
+
+    margin:10px;
+    color:#555;
+
+}
+
+
+
+footer{
+
+    text-align:center;
+    margin-top:30px;
+    color:#777;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+
+<h1>
+Data Cleaning and Preparation
+</h1>
+
+
+<p class="subtitle">
+SkillCraft Technology - Task 02
+</p>
+
+
+
+
+
+<div class="header">
+
+<h2>
+Dataset: Global Superstore
+</h2>
+
+<p>
+Cleaning and preparing data using Python Pandas.
+</p>
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Data Cleaning Steps
+</h2>
+
+
+<div class="step">
+1. Load dataset using Pandas.
+</div>
+
+
+<div class="step">
+2. Identify missing values.
+</div>
+
+
+<div class="step">
+3. Remove duplicate records.
+</div>
+
+
+<div class="step">
+4. Convert data types.
+</div>
+
+
+<div class="step">
+5. Export cleaned CSV file.
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Python Code (Pandas)</h2>
+
+
+<div class="code">
+
+
+<pre>
+
+import pandas as pd
+
+
+# Load dataset
+
+df = pd.read_csv("Global_Superstore.csv")
+
+
+# Display first rows
+
+print(df.head())
+
+
+
+# Check missing values
+
+print(df.isnull().sum())
+
+
+
+# Handle missing values
+
+df = df.fillna("Unknown")
+
+
+
+# Remove duplicate rows
+
+df = df.drop_duplicates()
+
+
+
+# Convert string date column
+
+df["Order Date"] = pd.to_datetime(
+    df["Order Date"]
+)
+
+
+
+# Check data types
+
+print(df.dtypes)
+
+
+
+# Export cleaned dataset
+
+df.to_csv(
+    "Cleaned_Global_Superstore.csv",
+    index=False
+)
+
+
+print("Data Cleaning Completed")
+
+</pre>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Before and After Cleaning</h2>
+
+
+
+<table>
+
+
+<tr>
+
+<th>
+Cleaning Task
+</th>
+
+<th>
+Before
+</th>
+
+<th>
+After
+</th>
+
+
+</tr>
+
+
+
+<tr>
+
+<td>
+Missing Values
+</td>
+
+<td>
+Empty fields present
+</td>
+
+<td>
+Filled with proper values
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>
+Duplicate Rows
+</td>
+
+<td>
+Repeated records
+</td>
+
+<td>
+Duplicates removed
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>
+Date Format
+</td>
+
+<td>
+String format
+</td>
+
+<td>
+DateTime format
+</td>
+
+</tr>
+
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Final Output</h2>
+
+
+<ul>
+
+<li>
+Cleaned CSV file generated successfully.
+</li>
+
+<li>
+Dataset contains consistent values.
+</li>
+
+<li>
+Data types are corrected.
+</li>
+
+<li>
+Dataset is ready for analysis and visualization.
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+
+<footer>
+
+Data Cleaning and Preparation | SkillCraft Technology
+
+</footer>
+
+
+
+
+</div>
+
+
+
+</body>
+
+</html>
